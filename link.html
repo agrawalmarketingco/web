@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="contactButton">Contact via WhatsApp or Email</button>
+        <script>
+  document.getElementById("contactButton").addEventListener("click", function() {
+    // WhatsApp link
+    const whatsappUrl = "https://wa.me/1234567890?text=Hello%20I%20have%20a%20question"; // Replace with your WhatsApp number and message
+    
+    // Email fallback link
+    const emailUrl = "mailto:your-email@example.com?subject=Inquiry&body=Hello,%20I%20have%20a%20question%20regarding..."; // Replace with your email and subject
+
+    // Try opening WhatsApp first
+    window.location.href = whatsappUrl;
+
+    // If WhatsApp is not available, after 2 seconds, redirect to email
+    setTimeout(function() {
+      window.location.href = emailUrl;
+    }, 2000);  // 2000ms = 2 seconds timeout
+  });
+</script>
+
+</body>
+</html>
